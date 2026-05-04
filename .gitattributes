@@ -1,0 +1,15 @@
+* text=auto
+
+*.sln text eol=crlf
+*.cs text eol=crlf
+*.xaml text eol=crlf
+*.csproj text eol=crlf
+*.appxmanifest text eol=crlf
+*.json text eol=crlf
+*.pubxml text eol=crlf
+*.xml text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

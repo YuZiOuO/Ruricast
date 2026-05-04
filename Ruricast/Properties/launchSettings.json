@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "Ruricast": {
+      "commandName": "MsixPackage"
+    }
+  }
+}

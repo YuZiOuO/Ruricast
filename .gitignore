@@ -1,0 +1,35 @@
+# Visual Studio / UWP build output
+.vs/
+bin/
+obj/
+
+# User-specific Visual Studio files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build and packaging output
+AppPackages/
+BundleArtifacts/
+TestResults/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.cer
+
+# .NET / NuGet
+packages/
+*.nupkg
+project.lock.json
+
+# Logs and local diagnostics
+*.log
+*.binlog
+
+# OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
