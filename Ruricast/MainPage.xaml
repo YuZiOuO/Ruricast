@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="Ruricast.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -6,9 +6,111 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
+    RequestedTheme="Dark"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
-    <Grid>
+    <Page.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#343A40" />
+            <Setter Property="BorderBrush" Value="#5C6773" />
+            <Setter Property="Foreground" Value="#F8F9FA" />
+            <Setter Property="Padding" Value="12,6" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#343A40" />
+            <Setter Property="BorderBrush" Value="#5C6773" />
+            <Setter Property="Foreground" Value="#F8F9FA" />
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#F8F9FA" />
+        </Style>
+    </Page.Resources>
 
+    <Grid Background="#101214">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <MediaPlayerElement
+            x:Name="ReceiverPlayer"
+            Grid.Row="0"
+            AreTransportControlsEnabled="False"
+            AutoPlay="True"
+            Stretch="Uniform"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch" />
+
+        <Border
+            Grid.Row="1"
+            Background="#202428"
+            BorderBrush="#343A40"
+            BorderThickness="0,1,0,0"
+            Padding="16">
+            <Grid ColumnSpacing="12" RowSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Button
+                    x:Name="ListenButton"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    MinWidth="104"
+                    Content="Start Listening"
+                    Click="OnListenButtonClick" />
+
+                <ComboBox
+                    x:Name="ProfileSelector"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    MinWidth="220"
+                    SelectionChanged="OnProfileSelectionChanged">
+                    <ComboBoxItem Content="4K High Bitrate (3840x2160 @ 45 Mbps)" />
+                    <ComboBoxItem Content="1080p High Bitrate (1920x1080 @ 25 Mbps)" />
+                </ComboBox>
+
+                <Button
+                    x:Name="FullscreenButton"
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    MinWidth="96"
+                    Content="Fullscreen"
+                    Click="OnFullscreenButtonClick" />
+
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="3"
+                    MinWidth="96"
+                    Content="Refresh"
+                    Click="OnRefreshButtonClick" />
+
+                <TextBlock
+                    x:Name="StatusText"
+                    Grid.Row="0"
+                    Grid.Column="4"
+                    Foreground="#F1F3F5"
+                    Text="Idle"
+                    TextTrimming="CharacterEllipsis"
+                    VerticalAlignment="Center" />
+
+                <TextBlock
+                    x:Name="MetricsText"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="5"
+                    Foreground="#B8C0CC"
+                    Text="Requested: -    Negotiated: -"
+                    TextTrimming="CharacterEllipsis" />
+            </Grid>
+        </Border>
     </Grid>
 </Page>
